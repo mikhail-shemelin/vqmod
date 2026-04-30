@@ -336,7 +336,12 @@ abstract class VQMod {
 			$paths = file($file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
 			if(!empty($paths)) {
 				foreach($paths as $path) {
-					$fullPath = self::path($path, true);
+					if(!preg_match('%^([a-z]:)?[\\\\/]%i', $path)) {
+						$fullPath = self::path($path, true);
+					} else {
+						$fullPath = $path;
+					}
+
 					if($fullPath) {
 						self::$_doNotMod[] = $fullPath;
 					}
